@@ -1,88 +1,85 @@
-🖼️ Advanced DICOM Viewer (Python + Tkinter)
+# 📦 StreamVision – Real-Time Computer Vision Toolkit
 
-An interactive DICOM image viewer written in Python using Tkinter, pydicom, Pillow, and NumPy.
-The application supports both single-frame and multi-frame DICOM files, entire study folders, pixel inspection, windowing, and dynamic image navigation.
+## 📖 Description
+StreamVision is an advanced Python desktop application for real-time image processing and video stream analysis. It supports multiple data sources (images, video, camera, DICOM) and integrates various processing and detection algorithms, including YOLO.
 
-Designed for medical imaging analysis, education, and research.
+The application features a graphical user interface (GUI) built with Tkinter and is designed for both offline analysis and live streaming.
 
-🚀 Features
-🔍 Image Display
+---
 
-Support for single-frame and multi-frame DICOM files
+## ✨ Features
 
-Loading entire study folders with automatic series sorting
+### 📂 Data Sources
+- 📁 Image folders
+- 🎥 Video files
+- 📷 Live camera stream
+- 🧠 Medical DICOM files
 
-Proper HU conversion for CT images
+---
 
-Smooth zooming and panning
+### ⚙️ Image Processing
+- Convolution filters:
+  - Average
+  - Sobel (X, Y)
+  - Laplacian
+  - Gaussian
+- FFT-based convolution (efficient implementation)
 
-🧬 Pixel Analysis
+---
 
-Live pixel value preview under the mouse cursor
+### 🔍 Detection & Analysis
+- 🔑 Keypoint detection and matching:
+  - SIFT
+  - SURF
+  - FAST
+  - BRISK
+- 🧠 Template matching (with visualization)
+- 📊 Keypoint metadata inspection
 
-High-zoom pixel grid overlay showing values (≥ 15× zoom)
+---
 
-Support for grayscale and RGB images
+### 🤖 YOLO (AI Detection)
+- Object detection using YOLOv8
+- Load custom `.pt` models
+- Adjustable confidence threshold
+- Train YOLO models directly from the GUI
 
-📑 DICOM Metadata Viewer
+---
 
-Tree view listing all metadata except large PixelData
+### 🏷️ Annotation (Dataset Creation)
+- Draw bounding boxes
+- Export datasets in YOLO format:
+  - `images/train`
+  - `labels/train`
+- Support for multiple object classes
 
-Highlights key tags such as PatientName, Modality, PixelSpacing, WindowCenter, WindowWidth, etc.
+---
 
-Clean and readable format
+### 🎬 Playback & Buffering
+- Play / Pause / Step controls
+- Adjustable FPS
+- Frame buffer (ring buffer)
+- Loop mode
 
-🎛️ Windowing & Normalization
+---
 
-Uses DICOM WindowCenter and WindowWidth if available
+### 💾 Recording
+- Save frames to disk
+- Supports JPEG / PIL / OpenCV saving
 
-Fallback to dynamic min-max normalization
+---
 
-Correct handling of CT windowing and raw pixel data
+## 🖥️ UI
+- Split view:
+  - Source image
+  - Processed image
+- Interactive canvas
+- Control panel
+- Metadata display
 
-🖱️ Controls
-Action	Key / Mouse
-Next frame	↓
-Previous frame	↑
-Zoom in	Mouse wheel up / M
-Zoom out	Mouse wheel down
-Pan image	Left mouse button + drag
-Toggle pixel overlay	P
-📦 Installation
-1. Install dependencies
-pip install numpy pillow pydicom
+---
 
-2. Run the application
-python dicom_viewer.py
+## 🛠️ Requirements
 
-📁 Supported Formats
-
-.dcm files
-
-Folders containing DICOM series
-
-Multi-frame DICOM (e.g., US, dynamic X-ray, tomosynthesis)
-
-🧠 Project Structure
-
-Key components:
-
-DicomViewer — main application window
-
-Rendering engine supporting:
-
-zooming
-
-panning
-
-8-bit preview conversion
-
-windowing
-
-Pixel processing:
-
-RescaleSlope / RescaleIntercept (CT → HU)
-
-RGB or grayscale handling
-
-min-max scaling
+```bash
+pip install numpy pillow opencv-python pydicom ultralytics
